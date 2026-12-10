@@ -32,18 +32,17 @@ jobs:
           base64 --decode "$encoded_archive" > staging/kinsa-v3-source.zip
           archive="staging/kinsa-v3-source.zip"
           test -s "$archive"
+          echo "4e11fa163dfd6a303e1b6acb6af2af99cb8a133cb824cb5fbfea5ae132de64ac  $archive" | sha256sum --check -
           unzip -t "$archive"
           tmp="$(mktemp -d)"
           unzip -q "$archive" -d "$tmp"
 
-          # Confirm the expected V3 site entry points and assets exist.
           test -s "$tmp/index.html"
           test -s "$tmp/admin.html"
           test -d "$tmp/css"
           test -d "$tmp/js"
           test -d "$tmp/images"
 
-          # Refuse to import local environment files or secrets.
           if find "$tmp" -type f \( -name ".env" -o -name ".env.*" \) | grep -q .; then
             echo "Archive contains an environment file; refusing import."
             exit 1
