@@ -136,7 +136,7 @@ async def authenticated_profile(
     if not profile.get("is_active") or profile.get("role") not in {"owner", "admin", "staff"}:
         raise HTTPException(status_code=403, detail="Your KINSA account is inactive or not authorised.")
 
-    return {"id": user_id, "email": user.get("email")}, token
+    return {\n        "id": user_id,\n        "email": user.get("email"),\n        "full_name": profile.get("full_name"),\n        "role": profile.get("role"),\n        "is_active": profile.get("is_active"),\n    }, token
 
 
 async def require_admin(
