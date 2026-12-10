@@ -84,7 +84,7 @@
     card.setAttribute("aria-label", "Browse " + category.name);
     card.innerHTML = `
       <span class="category-visual"><img src="${escapeHtml(category.image || "")}" alt="${escapeHtml(category.name)} product examples" loading="lazy"></span>
-      <span class="category-info"><h3>${escapeHtml(category.name)}</h3><p>${escapeHtml(category.description || "Browse this category")}</p></span>
+      <div class="category-info"><h3>${escapeHtml(category.name)}</h3><p>${escapeHtml(category.description || "Browse this category")}</p></div>
       <span class="category-arrow" aria-hidden="true">→</span>`;
     card.addEventListener("click", event => {
       event.preventDefault();
