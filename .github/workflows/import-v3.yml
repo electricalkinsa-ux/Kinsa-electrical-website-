@@ -1,0 +1,57 @@
+name: Import KINSA V3 source
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - staging/kinsa-v3-source.zip
+
+permissions:
+  contents: write
+
+jobs:
+  import-v3:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate and extract V3 archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="staging/kinsa-v3-source.zip"
+          test -s "$archive"
+          unzip -t "$archive"
+          tmp="$(mktemp -d)"
+          unzip -q "$archive" -d "$tmp"
+
+          # Confirm the expected V3 site entry points and assets exist.
+          test -s "$tmp/index.html"
+          test -s "$tmp/admin.html"
+          test -d "$tmp/css"
+          test -d "$tmp/js"
+          test -d "$tmp/images"
+
+          # Refuse to import local environment files or secrets.
+          if find "$tmp" -type f \( -name ".env" -o -name ".env.*" \) | grep -q .; then
+            echo "Archive contains an environment file; refusing import."
+            exit 1
+          fi
+
+          cp -a "$tmp"/. .
+          rm -rf "$tmp" staging
+          rm -f .github/workflows/import-v3.yml
+
+      - name: Commit the restored V3 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: restore complete KINSA V3 website source"
+          git push origin HEAD:main
