@@ -198,9 +198,21 @@
       article.className = "product-card";
       const category = categories.find(item => item.id === product.category);
       const imagePath = product.image || (category && category.image) || "";
+      const now = Date.now();
+      const starts = product.discountStartsAt ? new Date(product.discountStartsAt).getTime() : null;
+      const ends = product.discountEndsAt ? new Date(product.discountEndsAt).getTime() : null;
+      const discountActive = !source.usingShowcase && typeof product.price === "number" &&
+        product.discountType && Number(product.discountValue) > 0 &&
+        (!starts || now >= starts) && (!ends || now <= ends);
+      const discountAmount = discountActive
+        ? (product.discountType === "percentage" ? product.price * Number(product.discountValue) / 100 : Number(product.discountValue))
+        : 0;
+      const finalPrice = Math.max(0, Number(product.price || 0) - discountAmount);
       const priceText = source.usingShowcase || typeof product.price !== "number" || product.price < 0
         ? "Ask for current price"
-        : "KSh " + product.price.toLocaleString("en-KE");
+        : discountActive
+          ? `<span class="price-old">KSh ${product.price.toLocaleString("en-KE")}</span><strong class="price-current">KSh ${finalPrice.toLocaleString("en-KE")}</strong><span class="sale-badge">OFFER</span>`
+          : "KSh " + product.price.toLocaleString("en-KE");
       const brandText = product.brand ? `<span class="product-brand">${escapeHtml(product.brand)}</span>` : "";
       const stockText = source.usingShowcase ? "Ask about availability" : "Available to enquire";
       article.innerHTML = `
