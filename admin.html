@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f58220">
+  <meta name="robots" content="noindex, nofollow">
+  <title>KINSA Family Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <main id="loginScreen" class="login-screen">
+    <section class="login-card">
+      <a class="admin-logo" href="index.html"><span>K</span><b>KINSA <small>ELECTRICALS</small></b></a>
+      <div class="login-icon">⌑</div>
+      <p class="admin-kicker">PRIVATE TEAM AREA</p>
+      <h1>KINSA Family<br>Dashboard</h1>
+      <p class="login-subtitle">Sign in to manage products, categories and brands shown on the KINSA website.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Authorised family email</label>
+          <input id="loginEmail" type="email" placeholder="name@example.com" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" type="password" placeholder="Enter your account password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-orange btn-full" id="loginButton" type="submit">Sign in securely →</button>
+        <p class="login-error" id="loginError" role="alert" aria-live="polite"></p>
+      </form>
+      <a class="back-link" href="index.html">← Back to KINSA website</a>
+      <p class="login-subtitle login-security-note">Private KINSA accounts only. Access is checked by Supabase Auth and database permissions. New accounts require an owner to authorise their role.</p>
+    </section>
+  </main>
+
+  <div id="dashboard" class="dashboard-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="index.html"><span>K</span><b>KINSA <small>ELECTRICALS</small></b></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <button class="side-link active" data-view="overview"><span>▦</span> Overview</button>
+      <button class="side-link" data-view="products"><span>▣</span> Products</button>
+      <button class="side-link" data-view="categories"><span>▤</span> Categories</button>
+      <button class="side-link" data-view="brands"><span>◇</span> Brands</button>
+      <div class="sidebar-bottom">
+        <a class="side-link side-site-link" href="index.html"><span>↗</span> View storefront</a>
+        <button class="side-link" id="logoutButton"><span>⇥</span> Lock dashboard</button>
+        <p>KINSA ELECTRICALS<br><small>Family management area</small></p>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <header class="admin-topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div><p class="admin-kicker">KINSA ELECTRICALS / MANAGEMENT</p><h1 id="pageTitle">Overview</h1></div>
+        <div class="topbar-right"><span class="status-dot"></span><span id="signedInLabel" class="signed-in-label">Team workspace</span><button id="topLogout" class="logout-small">Lock ↗</button></div>
+      </header>
+
+      <div class="admin-content">
+        <section class="view-panel" id="view-overview">
+          <div class="welcome-row"><div><h2>Welcome to your workspace.</h2><p>Keep the KINSA online catalogue accurate and up to date.</p></div><span class="date-chip" id="todayDate"></span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon orange">▣</span><span class="stat-label">Products</span><strong id="statProducts">0</strong><small>Shared in Supabase</small></article>
+            <article class="stat-card"><span class="stat-icon dark">▤</span><span class="stat-label">Categories</span><strong id="statCategories">0</strong><small>Store departments</small></article>
+            <article class="stat-card"><span class="stat-icon pale">◇</span><span class="stat-label">Brands</span><strong id="statBrands">0</strong><small>Brand directory</small></article>
+            <article class="stat-card"><span class="stat-icon green">✓</span><span class="stat-label">Marked in stock</span><strong id="statStock">0</strong><small>Confirmed quantity above zero</small></article>
+          </div>
+          <div class="overview-grid">
+            <article class="panel-card quick-panel"><div class="panel-heading"><div><p class="admin-kicker">QUICK ACTIONS</p><h3>Manage your store</h3></div></div><div class="quick-actions"><button data-go="products"><span>＋</span><b>Add a product</b><small>Product name, image, price and stock</small></button><button data-go="categories"><span>＋</span><b>Add a category</b><small>Create a new product department</small></button><button data-go="brands"><span>＋</span><b>Add a brand</b><small>Update the brands shown online</small></button></div></article>
+            <article class="panel-card help-panel"><p class="admin-kicker">HOW IT WORKS</p><h3>Your website, your catalogue.</h3><p>Changes are saved to the shared KINSA Supabase database and are available to authorised devices.</p><ul><li>Add only products whose details and physical stock you have checked.</li><li>Enter the actual quantity and current selling price.</li><li>Export a catalogue backup regularly.</li></ul><div class="local-note"><b>Shared cloud catalogue</b><br>Published products appear on the storefront after the database update succeeds.</div></article>
+          </div>
+          <article class="panel-card backup-panel"><div><p class="admin-kicker">DATA & BACKUP</p><h3>Protect your catalogue</h3><p>Export a JSON backup to keep a copy, or import a previous KINSA backup on this device.</p></div><div class="backup-actions"><button class="btn btn-orange" id="exportButton">↓ Export backup</button><label class="btn btn-light" for="importFile">↑ Import backup</label><input type="file" id="importFile" accept=".json,application/json" hidden></div></article>
+          <article class="security-panel"><span>🔒</span><div><b>Family access and website security</b><p>Family access is protected by Supabase Auth and database Row Level Security. Only active KINSA owner and administrator accounts can manage the catalogue.</p><button id="changePasswordLink" class="text-button">Account & security →</button></div></article>
+        </section>
+
+        <section class="view-panel" id="view-products" hidden>
+          <div class="page-intro"><div><p class="admin-kicker">CATALOGUE MANAGEMENT</p><h2>Products</h2><p>Add and update the products customers can browse on your storefront.</p></div><button class="btn btn-orange" id="addProductButton">＋ Add product</button></div>
+          <form class="editor-form panel-card" id="productForm" hidden>
+            <div class="form-heading"><div><p class="admin-kicker">PRODUCT DETAILS</p><h3 id="productFormTitle">Add a product</h3></div><button type="button" class="close-form" data-close="productForm">×</button></div>
+            <input type="hidden" id="productId">
+            <div class="form-grid">
+              <div class="field"><label for="productName">Product name *</label><input id="productName" required maxlength="90" placeholder="e.g. Rechargeable LED bulb"></div>
+              <div class="field"><label for="productCategory">Category *</label><select id="productCategory" required></select></div>
+              <div class="field"><label for="productBrand">Brand</label><select id="productBrand"><option value="">Select brand (optional)</option></select></div>
+              <div class="field"><label for="productPrice">Selling price (KSh)</label><input id="productPrice" type="number" min="0" step="1" placeholder="Leave blank if not confirmed"></div>
+              <div class="field field-wide"><label for="productImage">Product image path or URL</label><input id="productImage" placeholder="images/my-product.jpg or https://..."><small>For SPCK, add the photo to your images folder and enter its path, e.g. images/bulb-9w.jpg.</small></div>
+              <div class="field field-wide"><label for="productDescription">Description / model / key details</label><textarea id="productDescription" rows="3" maxlength="400" placeholder="Add accurate product details and model number."></textarea></div>
+              <div class="field"><label for="productStockQuantity">Exact stock quantity *</label><input id="productStockQuantity" type="number" min="0" step="1" required value="0"><small>Enter the count checked on the shop shelf. A quantity of zero will not be displayed as in stock.</small></div>
+              <div class="field"><label for="productStatus">Website visibility</label><select id="productStatus"><option value="active">Published</option><option value="draft">Draft — hidden from visitors</option></select></div>
+              <div class="field field-wide"><label for="productImageFile">Upload product photo (optional)</label><input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG or WebP; maximum 5 MB. The image is stored in KINSA Supabase Storage.</small></div>
+            </div>
+            <div class="form-actions"><button class="btn btn-orange" type="submit">Save product</button><button type="button" class="btn btn-light" data-close="productForm">Cancel</button></div>
+          </form>
+          <div class="panel-card table-panel"><div class="table-tools"><div><h3>Product list</h3><p id="productCountLabel">0 products</p></div><input id="productSearch" class="table-search" type="search" placeholder="Search products..."></div><div class="table-scroll"><table><thead><tr><th>Product</th><th>Category</th><th>Brand</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="productsTable"></tbody></table></div><div class="table-empty" id="productsEmpty">No products added yet. Add your first product above.</div></div>
+        </section>
+
+        <section class="view-panel" id="view-categories" hidden>
+          <div class="page-intro"><div><p class="admin-kicker">STORE DEPARTMENTS</p><h2>Categories</h2><p>Manage the sections customers use to find products.</p></div><button class="btn btn-orange" id="addCategoryButton">＋ Add category</button></div>
+          <form class="editor-form panel-card" id="categoryForm" hidden>
+            <div class="form-heading"><div><p class="admin-kicker">CATEGORY DETAILS</p><h3 id="categoryFormTitle">Add a category</h3></div><button type="button" class="close-form" data-close="categoryForm">×</button></div>
+            <input type="hidden" id="categoryIdOriginal">
+            <div class="form-grid">
+              <div class="field"><label for="categoryName">Category name *</label><input id="categoryName" required maxlength="60" placeholder="e.g. Solar products"></div>
+              <div class="field"><label for="categoryIcon">Icon / symbol</label><input id="categoryIcon" maxlength="8" placeholder="⚡"></div>
+              <div class="field field-wide"><label for="categoryDescription">Short description</label><input id="categoryDescription" maxlength="120" placeholder="What can customers find here?"></div>
+              <div class="field field-wide"><label for="categoryImage">Category image path or URL</label><input id="categoryImage" placeholder="images/category-photo.jpg"></div>
+              <div class="field field-wide"><label for="categoryMessage">WhatsApp enquiry message</label><textarea id="categoryMessage" rows="2" placeholder="Please share available products and prices."></textarea></div>
+            </div>
+            <div class="form-actions"><button class="btn btn-orange" type="submit">Save category</button><button type="button" class="btn btn-light" data-close="categoryForm">Cancel</button></div>
+          </form>
+          <div class="tile-list" id="categoriesList"></div>
+        </section>
+
+        <section class="view-panel" id="view-brands" hidden>
+          <div class="page-intro"><div><p class="admin-kicker">BRAND DIRECTORY</p><h2>Product brands</h2><p>Add the brands KINSA carries. The storefront brand directory updates when you save.</p></div><button class="btn btn-orange" id="addBrandButton">＋ Add brand</button></div>
+          <form class="editor-form panel-card compact-form" id="brandForm" hidden>
+            <div class="form-heading"><div><p class="admin-kicker">BRAND DETAILS</p><h3 id="brandFormTitle">Add a brand</h3></div><button type="button" class="close-form" data-close="brandForm">×</button></div>
+            <input type="hidden" id="brandOriginal">
+            <div class="field"><label for="brandName">Brand name *</label><input id="brandName" required maxlength="60" placeholder="Enter brand name"></div>
+            <div class="form-actions"><button class="btn btn-orange" type="submit">Save brand</button><button type="button" class="btn btn-light" data-close="brandForm">Cancel</button></div>
+          </form>
+          <div class="brands-admin-list" id="brandsAdminList"></div>
+        </section>
+
+        <section class="view-panel" id="view-security" hidden>
+          <div class="page-intro"><div><p class="admin-kicker">AUTHORISED ACCOUNT</p><h2>Account & security</h2><p>Manage the password for your signed-in KINSA family account.</p></div></div>
+          <div class="panel-card account-summary"><div><small>Signed-in email</small><b id="accountEmail">—</b></div><div><small>Access role</small><b id="accountRole">—</b></div></div>
+          <form id="changePasswordForm" class="panel-card password-form"><div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required><small>Use at least 12 characters. A unique passphrase is recommended.</small></div><div class="field"><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required></div><button class="btn btn-orange" type="submit">Update account password</button><p id="passwordMessage" class="form-message" role="status"></p></form>
+          <div class="security-panel standalone"><span>🔒</span><div><b>Database-enforced access</b><p>The public website uses a publishable Supabase key only. Product, inventory and customer permissions are enforced by Row Level Security. Never add a service-role or secret key to any website file.</p></div></div>
+        </section>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/store-data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
