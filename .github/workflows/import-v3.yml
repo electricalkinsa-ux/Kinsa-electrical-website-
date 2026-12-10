@@ -1,0 +1,55 @@
+name: Import verified KINSA V3 source
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-v3.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download and verify source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            "https://drive.usercontent.google.com/download?id=1owyxyw2Px9938E7dQOFdBw6LN34QbeIx&export=download" \
+            --output /tmp/kinsa-v3.zip
+          echo "4e11fa163dfd6a303e1b6acb6af2af99cb8a133cb824cb5fbfea5ae132de64ac  /tmp/kinsa-v3.zip" | sha256sum --check
+          unzip -t /tmp/kinsa-v3.zip
+          mkdir /tmp/kinsa-v3
+          unzip -q /tmp/kinsa-v3.zip -d /tmp/kinsa-v3
+          test -f /tmp/kinsa-v3/index.html
+          test -f /tmp/kinsa-v3/admin.html
+          test -d /tmp/kinsa-v3/js
+          test -d /tmp/kinsa-v3/css
+          test -d /tmp/kinsa-v3/images
+          if find /tmp/kinsa-v3 -type f -name '.env*' | grep -q .; then
+            echo "Refusing to import environment files."
+            exit 1
+          fi
+
+      - name: Commit website source to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a /tmp/kinsa-v3/. .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import verified KINSA V3 website source"
+          git push origin HEAD:main
