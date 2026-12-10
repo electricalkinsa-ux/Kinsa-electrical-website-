@@ -48,6 +48,26 @@
     renderBrands();
   }
 
+  async function loadInventorySummary() {
+    const fields = {
+      units: $("statInventoryUnits"),
+      lowStock: $("statLowStock"),
+      cost: $("statStockCost"),
+      retail: $("statRetailValue")
+    };
+    if (!window.KINSA_API) return;
+    try {
+      const summary = await window.KINSA_API.getInventorySummary();
+      fields.units.textContent = Number(summary.units_in_stock || 0).toLocaleString("en-KE");
+      fields.lowStock.textContent = Number(summary.low_stock_products || 0).toLocaleString("en-KE");
+      fields.cost.textContent = "KSh " + Number(summary.stock_cost_value_ksh || 0).toLocaleString("en-KE", { maximumFractionDigits: 2 });
+      fields.retail.textContent = "KSh " + Number(summary.potential_retail_value_ksh || 0).toLocaleString("en-KE", { maximumFractionDigits: 2 });
+    } catch (error) {
+      console.warn("KINSA Python inventory summary is not available:", error);
+      Object.values(fields).forEach(field => { field.textContent = "—"; });
+    }
+  }
+
   async function verifyUserAccess(user) {
     if (!user) throw new Error("No active session. Please sign in.");
     const result = await window.KINSA_SUPABASE
@@ -62,6 +82,7 @@
     }
     currentProfile = profile;
     await loadData();
+    await loadInventorySummary();
     $("accountEmail").textContent = user.email || "Signed-in account";
     $("accountRole").textContent = profile.role.toUpperCase();
     $("signedInLabel").textContent = user.email || "KINSA administrator";

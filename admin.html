@@ -66,6 +66,10 @@
             <article class="stat-card"><span class="stat-icon dark">▤</span><span class="stat-label">Categories</span><strong id="statCategories">0</strong><small>Store departments</small></article>
             <article class="stat-card"><span class="stat-icon pale">◇</span><span class="stat-label">Brands</span><strong id="statBrands">0</strong><small>Brand directory</small></article>
             <article class="stat-card"><span class="stat-icon green">✓</span><span class="stat-label">Marked in stock</span><strong id="statStock">0</strong><small>Confirmed quantity above zero</small></article>
+            <article class="stat-card"><span class="stat-icon dark">▦</span><span class="stat-label">Units in stock</span><strong id="statInventoryUnits">—</strong><small>From live inventory records</small></article>
+            <article class="stat-card"><span class="stat-icon pale">!</span><span class="stat-label">Low-stock products</span><strong id="statLowStock">—</strong><small>At or below reorder threshold</small></article>
+            <article class="stat-card"><span class="stat-icon orange">KSh</span><span class="stat-label">Stock cost value</span><strong id="statStockCost">—</strong><small>Based on recorded cost prices</small></article>
+            <article class="stat-card"><span class="stat-icon green">↗</span><span class="stat-label">Potential retail value</span><strong id="statRetailValue">—</strong><small>Based on recorded selling prices</small></article>
           </div>
           <div class="overview-grid">
             <article class="panel-card quick-panel"><div class="panel-heading"><div><p class="admin-kicker">QUICK ACTIONS</p><h3>Manage your store</h3></div></div><div class="quick-actions"><button data-go="products"><span>＋</span><b>Add a product</b><small>Product name, image, price and stock</small></button><button data-go="categories"><span>＋</span><b>Add a category</b><small>Create a new product department</small></button><button data-go="brands"><span>＋</span><b>Add a brand</b><small>Update the brands shown online</small></button></div></article>
@@ -140,6 +144,7 @@
   <script src="js/supabase-config.js"></script>
   <script src="js/supabase-client.js"></script>
   <script src="js/store-data.js"></script>
+  <script src="js/python-api.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>
