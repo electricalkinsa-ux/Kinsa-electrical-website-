@@ -1,0 +1,1 @@
+Temporary upload location for the one-time KINSA V3 source import. Upload the supplied archive here using the exact filename `kinsa-v3-source.zip`. GitHub Actions will validate it, restore the website folders to the repository root, and remove this temporary folder and import workflow.
