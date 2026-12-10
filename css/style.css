@@ -410,3 +410,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+/* Brand logos and live promotional pricing */
+.brand-chip{display:inline-flex;align-items:center;gap:9px}.brand-chip img{width:auto;height:28px;max-width:82px;object-fit:contain}.product-price .price-old{display:block;color:#9299a1;font-size:12px;text-decoration:line-through}.product-price .price-current{display:inline-block;color:#df5c08;font-weight:800}.sale-badge{display:inline-block;margin-left:8px;padding:3px 7px;border-radius:20px;background:#fff0e3;color:#d95d08;font-size:9px;font-weight:800;vertical-align:middle}
