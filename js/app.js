@@ -26,7 +26,7 @@
 
   let categories = [];
   let products = [];
-  let brands = [];
+  let brands = [];\n  let brandDetails = [];
   let activeCategory = "all";
   let activeBrand = "all";
   let searchTerm = "";
@@ -239,9 +239,19 @@
     if (!brandList) return;
     brandList.replaceChildren();
     brands.forEach(brand => {
+      const record = brandDetails.find(item => item.name === brand);
       const chip = document.createElement("span");
       chip.className = "brand-chip";
-      chip.textContent = brand;
+      if (record && record.logo_url) {
+        const logo = document.createElement("img");
+        logo.src = record.logo_url;
+        logo.alt = brand + " logo";
+        logo.loading = "lazy";
+        chip.appendChild(logo);
+      }
+      const label = document.createElement("span");
+      label.textContent = brand;
+      chip.appendChild(label);
       brandList.appendChild(chip);
     });
   }
@@ -394,7 +404,7 @@
     const data = await window.KINSA_DATA.loadStorefront();
     categories = data.categories || [];
     products = data.products || [];
-    brands = data.brands || [];
+    brands = data.brands || [];\n    brandDetails = data.brandRecords || [];
     renderCategories();
     renderBrands();
     renderFilters();
@@ -407,7 +417,7 @@
     const fallback = window.KINSA_DATA.loadDefaults();
     categories = fallback.categories || [];
     products = fallback.products || [];
-    brands = fallback.brands || [];
+    brands = fallback.brands || [];\n    brandDetails = [];
     renderCategories();
     renderBrands();
     renderFilters();
