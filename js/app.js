@@ -208,6 +208,16 @@
         ? (product.discountType === "percentage" ? product.price * Number(product.discountValue) / 100 : Number(product.discountValue))
         : 0;
       const finalPrice = Math.max(0, Number(product.price || 0) - discountAmount);
+      const now = Date.now();
+      const starts = product.discountStartsAt ? new Date(product.discountStartsAt).getTime() : null;
+      const ends = product.discountEndsAt ? new Date(product.discountEndsAt).getTime() : null;
+      const discountActive = !source.usingShowcase && typeof product.price === "number" &&
+        product.discountType && Number(product.discountValue) > 0 &&
+        (!starts || now >= starts) && (!ends || now <= ends);
+      const discountAmount = discountActive
+        ? (product.discountType === "percentage" ? product.price * Number(product.discountValue) / 100 : Number(product.discountValue))
+        : 0;
+      const finalPrice = Math.max(0, Number(product.price || 0) - discountAmount);
       const priceText = source.usingShowcase || typeof product.price !== "number" || product.price < 0
         ? "Ask for current price"
         : discountActive
