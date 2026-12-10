@@ -4,7 +4,7 @@ on:
     branches:
       - main
     paths:
-      - staging/kinsa-v3-source.zip.b64
+      - staging/kinsa-v3-part-15.txt
 
 permissions:
   contents: write
@@ -24,7 +24,11 @@ jobs:
         run: |
           set -euo pipefail
           encoded_archive="staging/kinsa-v3-source.zip.b64"
-          test -s "$encoded_archive"
+          : > "$encoded_archive"
+          for part in staging/kinsa-v3-part-*.txt; do
+            test -s "$part"
+            cat "$part" >> "$encoded_archive"
+          done
           base64 --decode "$encoded_archive" > staging/kinsa-v3-source.zip
           archive="staging/kinsa-v3-source.zip"
           test -s "$archive"
