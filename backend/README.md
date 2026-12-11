@@ -38,7 +38,7 @@ The publishable key is designed for client use and is not a privileged secret. N
 4. Database reads are made using the caller's JWT, not a service-role key. Existing Supabase RLS policies remain in force.
 5. The API currently exposes read-only business endpoints. No stock, price, customer, or order mutation routes are enabled.
 
-The current CORS policy allows cross-origin bearer-token requests but does not allow cookies. Before connecting a production frontend, narrow `allow_origins` to the exact KINSA website origins.
+The CORS policy permits browser requests only from `https://kinsa-electrical-website.vercel.app`. Cookies are not enabled; the frontend sends the signed-in user's bearer token.
 
 ## Operational notes
 
