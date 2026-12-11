@@ -31,7 +31,7 @@ app = FastAPI(
 # Bearer-token authentication is used; cookies are deliberately not enabled.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://kinsa-electrical-website.vercel.app"],
     allow_credentials=False,
     allow_methods=["GET", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "apikey"],
